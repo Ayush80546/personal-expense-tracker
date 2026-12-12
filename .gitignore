@@ -2,3 +2,4 @@ __pycache__/
 .vscode
 *.pyc
 expenses.txt
+expense_tester.py

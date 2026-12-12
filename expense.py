@@ -1,3 +1,32 @@
 class InvalidAmountError(Exception):
     pass
-raise InvalidAmountError
+class Expense:
+    def __init__(self, category, amount, description):
+        self.category = category
+        self.amount = amount
+        self.description = description
+
+    @property
+    def category(self):
+        return self._category
+    @category.setter
+    def category(self, new_category):
+        if not new_category.strip():
+            raise ValueError("Category cannot be empty")
+        self._category = new_category
+    @property
+    def amount(self):
+        return self._amount
+    @amount.setter
+    def amount(self, new_amount):
+        if new_amount <=0:
+            raise InvalidAmountError("Amount must be greater than zero.")
+        self._amount = float(new_amount)
+    @property
+    def description(self):
+        return self._description
+    @description.setter
+    def description(self, new_description):
+        if not new_description.strip():
+            raise ValueError("Description cannot be empty")
+        self._description = new_description
