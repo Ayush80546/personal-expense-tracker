@@ -9,6 +9,9 @@ class Expense:
     def __str__(self):
         return f"{self.category} | {self.amount} | {self.description}"
 
+    def __repr__(self):
+        return f"Expense(category={self.category!r}, amount={self.amount!r}, description={self.description!r})"
+
     @property
     def category(self):
         return self._category
