@@ -37,3 +37,7 @@ class Expense:
         if not new_description.strip():
             raise ValueError("Description cannot be empty")
         self._description = new_description
+    @classmethod
+    def from_string(cls, line):
+        category, amount, description = line.strip().split("|")
+        return cls(category, amount, description)
