@@ -6,6 +6,9 @@ class Expense:
         self.amount = amount
         self.description = description
 
+    def __str__(self):
+        return f"{self.category} | {self.amount} | {self.description}"
+
     @property
     def category(self):
         return self._category
@@ -19,9 +22,10 @@ class Expense:
         return self._amount
     @amount.setter
     def amount(self, new_amount):
-        if new_amount <=0:
+        new_amount = float(new_amount)
+        if new_amount <=0.0:
             raise InvalidAmountError("Amount must be greater than zero.")
-        self._amount = float(new_amount)
+        self._amount = new_amount
     @property
     def description(self):
         return self._description
