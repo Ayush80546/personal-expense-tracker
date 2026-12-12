@@ -1,7 +1,16 @@
 class InvalidAmountError(Exception):
+    """
+    Raised when an Expense amount is not greater than zero.
+    """
     pass
 class Expense:
+    """
+    Represents an Expense with category, amount and description.
+    """
     def __init__(self, category, amount, description):
+        """
+        default constructor which creates Expense object
+        """
         self.category = category
         self.amount = amount
         self.description = description
@@ -39,5 +48,8 @@ class Expense:
         self._description = new_description
     @classmethod
     def from_string(cls, line):
+        """
+        alternative constructor to create special class object from a line of string 
+        """
         category, amount, description = line.strip().split("|")
         return cls(category, amount, description)
